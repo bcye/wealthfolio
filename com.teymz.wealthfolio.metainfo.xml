@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.teymz.wealthfolio</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0</project_license>
+  <name>Wealthfolio</name>
+  <summary>A Beautiful and Boring Desktop Investment Tracker</summary>
+
+  <description>
+    <p>
+      Wealthfolio is a beautiful and boring investment tracker with local data storage.
+      No subscriptions, no cloud dependencies - your financial data stays on your device.
+    </p>
+    <p>Key Features:</p>
+    <ul>
+      <li>Portfolio Tracking - Track your investments across multiple accounts and asset types</li>
+      <li>Performance Analytics - Detailed performance metrics and historical analysis</li>
+      <li>Activity Management - Import and manage all your trading activities</li>
+      <li>Goal Planning - Set and track financial goals with allocation management</li>
+      <li>Local Data - All data stored locally with no cloud dependencies</li>
+      <li>Extensible - Powerful addon system for custom functionality</li>
+      <li>Multi-Currency - Support for multiple currencies with exchange rate management</li>
+      <li>Cross-Platform - Available on Windows, macOS, and Linux</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">com.teymz.wealthfolio.desktop</launchable>
+
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/afadil/wealthfolio/main/public/screenshot.webp</image>
+      <caption>Main portfolio view</caption>
+    </screenshot>
+  </screenshots>
+
+  <url type="homepage">https://wealthfolio.app</url>
+  <url type="bugtracker">https://github.com/afadil/wealthfolio/issues</url>
+  <url type="help">https://github.com/afadil/wealthfolio</url>
+
+  <developer id="com.teymz">
+    <name>Teymz Inc.</name>
+  </developer>
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="2.0.0" date="2025-01-15">
+      <description>
+        <p>Version 2.0.0 release</p>
+      </description>
+    </release>
+  </releases>
+
+  <categories>
+    <category>Office</category>
+    <category>Finance</category>
+  </categories>
+
+  <keywords>
+    <keyword>portfolio</keyword>
+    <keyword>investment</keyword>
+    <keyword>finance</keyword>
+    <keyword>stock</keyword>
+    <keyword>tracking</keyword>
+  </keywords>
+
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+</component>

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Wealthfolio
+GenericName=Investment Tracker
+Comment=A Beautiful and Boring Desktop Investment Tracker
+Exec=wealthfolio
+Icon=com.teymz.wealthfolio
+Categories=Office;Finance;
+Terminal=false
+StartupNotify=true
+StartupWMClass=Wealthfolio
+Keywords=portfolio;investment;finance;stock;tracking;

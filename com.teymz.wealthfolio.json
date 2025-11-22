@@ -1,0 +1,71 @@
+{
+  "app-id": "com.teymz.wealthfolio",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "24.08",
+  "sdk": "org.freedesktop.Sdk",
+  "sdk-extensions": [
+    "org.freedesktop.Sdk.Extension.rust-stable",
+    "org.freedesktop.Sdk.Extension.node20"
+  ],
+  "command": "wealthfolio",
+  "finish-args": [
+    "--share=ipc",
+    "--socket=fallback-x11",
+    "--socket=wayland",
+    "--device=dri",
+    "--share=network",
+    "--filesystem=xdg-data/wealthfolio:create",
+    "--filesystem=xdg-config/wealthfolio:create"
+  ],
+  "build-options": {
+    "append-path": "/usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/node20/bin",
+    "build-args": [
+      "--share=network"
+    ],
+    "env": {
+      "RUST_BACKTRACE": "1",
+      "CARGO_HOME": "/run/build/wealthfolio/cargo",
+      "NPM_CONFIG_LOGLEVEL": "info"
+    }
+  },
+  "modules": [
+    {
+      "name": "pnpm",
+      "buildsystem": "simple",
+      "build-commands": [
+        "npm install -g pnpm@9"
+      ]
+    },
+    {
+      "name": "wealthfolio",
+      "buildsystem": "simple",
+      "build-commands": [
+        "export PATH=\"$PATH:/app/bin\"",
+        "pnpm install --frozen-lockfile",
+        "pnpm tauri build --bundles deb",
+        "ar x src-tauri/target/release/bundle/deb/*.deb",
+        "tar -xf data.tar.gz",
+        "install -Dm755 usr/bin/wealthfolio /app/bin/wealthfolio",
+        "install -Dm644 com.teymz.wealthfolio.desktop /app/share/applications/com.teymz.wealthfolio.desktop",
+        "install -Dm644 com.teymz.wealthfolio.metainfo.xml /app/share/metainfo/com.teymz.wealthfolio.metainfo.xml",
+        "install -Dm644 src-tauri/icons/128x128.png /app/share/icons/hicolor/128x128/apps/com.teymz.wealthfolio.png",
+        "install -Dm644 src-tauri/icons/32x32.png /app/share/icons/hicolor/32x32/apps/com.teymz.wealthfolio.png"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/afadil/wealthfolio.git",
+          "tag": "v2.0.0"
+        },
+        {
+          "type": "file",
+          "path": "com.teymz.wealthfolio.desktop"
+        },
+        {
+          "type": "file",
+          "path": "com.teymz.wealthfolio.metainfo.xml"
+        }
+      ]
+    }
+  ]
+}
